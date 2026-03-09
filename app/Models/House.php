@@ -10,11 +10,13 @@ class House extends Model
 {
     use HasFactory;
 
-    /*Este método indica que:
-👉  Una casa pertenece a un usuario
-     Es una relación BelongsTo (muchos a uno). */
+    /*
+     Relacion N:1 (muchos a uno):
+     - Cada casa pertenece a un solo usuario.
+     - La columna houses.user_id apunta a users.id.
+    */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class); // Laravel entiende automáticamente que: La tabla house tiene una columna user_id. Esa columna apunta a users.id
+        return $this->belongsTo(User::class);
     }
 }
